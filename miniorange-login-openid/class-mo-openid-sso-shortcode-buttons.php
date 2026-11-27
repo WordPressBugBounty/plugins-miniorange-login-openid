@@ -86,9 +86,10 @@ function mo_openid_share_shortcode( $atts = '', $title = '', $excerpt = '' ) {
 	$title              = ! empty( $title ) ? $title : str_replace( '+', '%20', urlencode( get_the_title() ) );
 	$excerpt            = str_replace( '+', '%20', urlencode( $excerpt ) );
 	$sharing_counts     = esc_attr( get_option( 'mo_openid_share_count' ) );
-	$email_subject      = esc_html( get_option( 'mo_openid_share_email_subject' ) );
+	$email_subject      = rawurlencode( get_option( 'mo_openid_share_email_subject' ) );
 	$email_body         = get_option( 'mo_openid_share_email_body' );
 	$email_body         = str_replace( '##url##', $url, $email_body );
+	$email_body         = rawurlencode( $email_body );
 
 	global $share_apps;
 	$share_apps = array(
@@ -105,7 +106,7 @@ function mo_openid_share_shortcode( $atts = '', $title = '', $excerpt = '' ) {
 		'digg'             => array( '#000000' => 'http://digg.com/submit?url=' . $url . '&amp;title=' . $title ),
 		'delicious'        => array( '#205cc0' => 'http://www.delicious.com/save?v=5&noui&jump=close&url=' . $url . '&amp;title=' . $title ),
 		'odnoklassniki'    => array( '#ed812b' => 'http://www.odnoklassniki.ru/dk?st.cmd=addShare&st.s=1&st.comments=' . $title . '&amp;st._surl=' . $url ),
-		'mail'             => array( '#00acee' => 'mailto:?subject=' . $title . '&amp;body=' . $url ),
+		'mail'             => array( '#00acee' => 'mailto:?subject=' . $email_subject . '&amp;body=' . $email_body ),
 		'print'            => array( '#e0205a' => 'javascript:window.print()' ),
 		'whatsapp'         => array( '#25D366' => 'https://web.whatsapp.com/send?text=' . $url ),
 		'amazon'           => array( '#ff9900' => 'http://www.amazon.com/wishlist/add?u=' . $url . '&title=' . $title ),
@@ -311,13 +312,14 @@ function mo_openid_vertical_share_shortcode( $atts = '', $title = '', $excerpt =
 	// point every share link (and the mailto/CSS-driven bits below) at an arbitrary external
 	// destination for click-hijacking or a per-visitor tracking beacon.
 	$url                = isset( $atts['url'] ) ? mo_openid_sanitize_share_url( $atts['url'] ) : esc_url( get_site_url() );
-	$email_subject      = esc_attr( get_option( 'mo_openid_share_email_subject' ) );
+	$email_subject      = rawurlencode( get_option( 'mo_openid_share_email_subject' ) );
 	// URL-encode title for share query strings. esc_attr() alone is unsafe in
 	// inline onclick handlers: browsers decode &quot; before compiling JS.
 	$title              = ! empty( $title ) ? $title : str_replace( '+', '%20', urlencode( get_the_title() ) );
 	$excerpt            = str_replace( '+', '%20', urlencode( $excerpt ) );
 	$email_body         = get_option( 'mo_openid_share_email_body' );
 	$email_body         = str_replace( '##url##', $url, $email_body );
+	$email_body         = rawurlencode( $email_body );
 
 	global $share_apps;
 	$share_apps = array(
@@ -334,7 +336,7 @@ function mo_openid_vertical_share_shortcode( $atts = '', $title = '', $excerpt =
 		'digg'             => array( '#000000' => 'http://digg.com/submit?url=' . $url . '&amp;title=' . $title ),
 		'delicious'        => array( '#205cc0' => 'http://www.delicious.com/save?v=5&noui&jump=close&url=' . $url . '&amp;title=' . $title ),
 		'odnoklassniki'    => array( '#ed812b' => 'http://www.odnoklassniki.ru/dk?st.cmd=addShare&st.s=1&st.comments=' . $title . '&amp;st._surl=' . $url ),
-		'mail'             => array( '#00acee' => 'mailto:?subject=' . $title . '&amp;body=' . $url ),
+		'mail'             => array( '#00acee' => 'mailto:?subject=' . $email_subject . '&amp;body=' . $email_body ),
 		'print'            => array( '#e0205a' => 'javascript:window.print()' ),
 		'whatsapp'         => array( '#25D366' => 'https://web.whatsapp.com/send?text=' . $url ),
 		'amazon'           => array( '#ff9900' => 'http://www.amazon.com/wishlist/add?u=' . $url . '&title=' . $title ),

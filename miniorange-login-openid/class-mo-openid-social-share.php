@@ -70,9 +70,10 @@ $url         = $http . $http_host . $request_uri;
 	$heading_text       = esc_html( get_option( 'mo_openid_share_widget_customize_text' ) );
 	$heading_color      = esc_attr( get_option( 'mo_openid_share_widget_customize_text_color' ) );
 
-	$email_subject = esc_attr( get_option( 'mo_openid_share_email_subject' ) );
+	$email_subject = rawurlencode( get_option( 'mo_openid_share_email_subject' ) );
 	$email_body    = get_option( 'mo_openid_share_email_body' );
 	$email_body    = str_replace( '##url##', $url, $email_body );
+	$email_body    = rawurlencode( $email_body );
 
 	$orientation = 'hor';
 	if ( $landscape ) {
