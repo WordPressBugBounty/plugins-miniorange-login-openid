@@ -202,9 +202,9 @@ function mo_openid_json_to_htmltable( $arr ) {
 }
 
 function mo_openid_get_wp_style() {
-	$path  = site_url();
-	$path .= '/wp-admin/load-styles.php?c=1&amp;dir=ltr&amp;load%5B%5D=dashicons,buttons,forms,l10n,login&amp;ver=4.8.1';
-	return $path;
+	ob_start();
+	wp_styles()->do_items( array( 'login' ) );
+	return ob_get_clean();
 }
 
 function mo_openid_insert_query( $social_app_name, $user_email, $userid, $social_app_identifier ) {
@@ -298,6 +298,9 @@ function mo_openid_login_user( $linked_email_id, $user_id, $user, $user_picture,
 	}
 	// comment by shresth as no add_action is found against this hook
 	// do_action('miniorange_collect_attributes_for_authenticated_user', $user, mo_openid_get_redirect_url());
+	if ( ! ( $user instanceof WP_User ) ) {
+		wp_die( esc_html__( 'Login failed: user account not found. Please try again.', 'miniorange-login-openid' ) );
+	}
 	do_action( 'wp_login', $user->user_login, $user );
 	exit;
 }
@@ -359,7 +362,7 @@ function mo_openid_profile_completion_form( $user_val, $existing_uname = '1' ) {
                 </style>
                 <head>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-					<link rel="stylesheet" href=' . $path . ' type="text/css" media="all" /></head>
+					' . $path . '</head>
                     <body class="login login-action-login wp-core-ui  locale-en-us">
                     <div style="position:fixed;background:#f1f1f1;"></div>
                     <div id="add_field" style="position:fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 1;padding-top:2%;">

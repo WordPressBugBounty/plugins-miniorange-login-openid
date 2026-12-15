@@ -1509,43 +1509,49 @@ function mo_openid_login_validate() {
 					wp_die( esc_attr( $message ) );
 				}
 				$allowed_html   = array(
-					'style' => array(),
-					'head'  => array(),
-					'meta'  => array(
+					'style'  => array(),
+					'script' => array(),
+					'head'   => array(),
+					'meta'   => array(
 						'name'    => array(),
 						'content' => array(),
 					),
-					'link'  => array(
+					'link'   => array(
 						'rel'   => array(),
 						'href'  => array(),
 						'type'  => array(),
 						'media' => array(),
 					),
-					'body'  => array( 'class' => array() ),
-					'div'   => array(
+					'body'   => array( 'class' => array() ),
+					'div'    => array(
 						'style' => array(),
 						'class' => array(),
 						'id'    => array(),
 					),
-					'form'  => array(
+					'form'   => array(
 						'name'   => array(),
 						'method' => array(),
 						'action' => array(),
+						'style'  => array(),
+						'id'     => array(),
 					),
-					'span'  => array(
+					'span'   => array(
 						'style' => array(),
 						'class' => array(),
 						'align' => array(),
 					),
-					'p'     => array(),
-					'br'    => array(),
-					'label' => array( 'for' => array() ),
-					'input' => array(
-						'type'  => array(),
-						'class' => array(),
-						'name'  => array(),
-						'size'  => array(),
-						'value' => array(),
+					'p'      => array(),
+					'br'     => array(),
+					'label'  => array( 'for' => array() ),
+					'input'  => array(
+						'type'    => array(),
+						'class'   => array(),
+						'name'    => array(),
+						'size'    => array(),
+						'value'   => array(),
+						'id'      => array(),
+						'onclick' => array(),
+						'pattern' => array(),
 					),
 				);
 				echo wp_kses( mo_openid_validate_otp_form( $username, $user_email, $user_picture, $user_url, $last_name, $user_full_name, $first_name, $decrypted_app_name, $decrypted_user_id ), $allowed_html );
@@ -1604,7 +1610,9 @@ function mo_openid_update_role( $user_id = '', $user_url = '' ) {
 	if ( get_option( 'mo_openid_customised_field_enable' ) != 1 || get_option( 'mo_openid_update_role_addon' ) != 1 ) {
 		if ( get_option( 'mo_openid_login_role_mapping' ) ) {
 			$user = get_user_by( 'ID', $user_id );
-			$user->set_role( get_option( 'mo_openid_login_role_mapping' ) );
+			if ( $user ) {
+				$user->set_role( get_option( 'mo_openid_login_role_mapping' ) );
+			}
 		}
 	}
 }

@@ -309,14 +309,6 @@ function mo_register_openid() {
 			<a class="mo-support-menu-button" href="#mo-support-menu" onclick="hide_txt()" title="Need Help ?"> <img style=" height: 72px; width: 72px;" src="<?php echo esc_url( plugins_url( 'includes/images/support.png"', __FILE__ ) ); ?>"> </a>
 			<a class="mo-support-menu-button" href="#0" onclick="un_hide_txt()" ><img style=" height: 72px; width: 72px;" src="<?php echo esc_url( plugins_url( 'includes/images/support.png"', __FILE__ ) ); ?>"></a>
 
-				<li class="mo-support-menu-item ">
-					<div class="tttooltip" >
-					<a href="https://wordpress.org/support/plugin/miniorange-login-openid/" target="_blank">
-						<span > <i class="fab fa-wpforms" style="margin-left: 12px;margin-top: 12px;"></i></span>
-					</a>
-					<span class="tttooltiptext">Forum</span>
-					</div>
-				</li>
 			<li class="mo-support-menu-item mo-setup-video">
 				<div class="tttooltip" >
 				<a href="https://youtu.be/ln17jan6t1Y" target="_blank">

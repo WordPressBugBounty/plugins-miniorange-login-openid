@@ -6,43 +6,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function mo_openid_save_profile_completion_form( $username, $user_email, $first_name, $last_name, $user_full_name, $user_url, $user_picture, $decrypted_app_name, $decrypted_user_id ) {
 	$allowed_html = array(
-		'style' => array(),
-		'head'  => array(),
-		'meta'  => array(
+		'style'  => array(),
+		'script' => array(),
+		'head'   => array(),
+		'meta'   => array(
 			'name'    => array(),
 			'content' => array(),
 		),
-		'link'  => array(
+		'link'   => array(
 			'rel'   => array(),
 			'href'  => array(),
 			'type'  => array(),
 			'media' => array(),
 		),
-		'body'  => array( 'class' => array() ),
-		'div'   => array(
+		'body'   => array( 'class' => array() ),
+		'div'    => array(
 			'style' => array(),
 			'class' => array(),
 			'id'    => array(),
 		),
-		'form'  => array(
+		'form'   => array(
 			'name'   => array(),
 			'method' => array(),
 			'action' => array(),
+			'style'  => array(),
+			'id'     => array(),
 		),
-		'span'  => array(
+		'span'   => array(
 			'style' => array(),
 			'class' => array(),
 			'align' => array(),
 		),
-		'p'     => array(),
-		'br'    => array(),
-		'label' => array( 'for' => array() ),
-		'input' => array(
-			'type'  => array(),
-			'class' => array(),
-			'name'  => array(),
-			'size'  => array(),
-			'value' => array(),
+		'p'      => array(),
+		'br'     => array(),
+		'label'  => array( 'for' => array() ),
+		'input'  => array(
+			'type'    => array(),
+			'class'   => array(),
+			'name'    => array(),
+			'size'    => array(),
+			'value'   => array(),
+			'id'      => array(),
+			'onclick' => array(),
+			'pattern' => array(),
 		),
 	);
 
@@ -134,13 +140,13 @@ function mo_openid_validate_otp_form( $username, $user_email, $user_picture, $us
                 </style>
                 <head>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <link rel="stylesheet" href=' . $path . ' type="text/css" media="all" /></head>
+                ' . $path . '</head>
           
                         <body class="login login-action-login wp-core-ui  locale-en-us">
                         <div style="position:fixed;background:#f1f1f1;"></div>
                         <div id="add_field" style="position:fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 1;padding-top:2%;">
                         <div class="mocomp">   
-                        <form name="f" method="post" action="">
+                        <form name="f" method="post" action="' . esc_url( site_url() ) . '">
                         <div style="background: white;margin-top:-15px;padding: 15px;">
                        
                         <div style="text-align:center"><span style="font-size: 24px;font-family: Arial">' . get_option( 'mo_email_verify_title' ) . '</span></div><br>
@@ -149,7 +155,7 @@ function mo_openid_validate_otp_form( $username, $user_email, $user_picture, $us
                         <span style=" margin-left: 15px;color: black;font-weight: bold;float: right;font-size: 22px;line-height: 20px;cursor: pointer;font-family: Arial;transition: 0.3s"></span>' . $message . '</div>	<br>					
                         <p>
                         <label for="user_login">' . esc_html( get_option( 'mo_email_verify_verification_code_instruction' ) ) . '<br/>
-                        <input type="text" pattern="\d{4,5}" class="input" name="otp_field" value=""  size="50" /></label>
+                        <input type="text" pattern="\d{6}" class="input" name="otp_field" value=""  size="50" /></label>
                         </p>
                         <input type="hidden" name="username_field" value=' . esc_attr( $username ) . '>
                         <input type="hidden" name="email_field" value=' . esc_attr( $user_email ) . '>
@@ -178,7 +184,7 @@ function mo_openid_validate_otp_form( $username, $user_email, $user_picture, $us
 	$nonce = wp_create_nonce( 'mo-openid-user-show-profile-form-nonce' );
 	$html .= '</form>
                     <form style="display:none;" name="go_back_form" id="go_back_form" method="post">
-                    <input hidden name="option" value="mo_openid_show_profile_form"/>
+                    <input type="hidden" name="option" value="mo_openid_show_profile_form"/>
                     <input type="hidden" name="mo_openid_show_profile_form_nonce" value="' . $nonce . '"/>
                     <input type="hidden" name="username_field" value=' . esc_attr( $username ) . '>
                     <input type="hidden" name="email_field" value=' . esc_attr( $user_email ) . '>
@@ -268,43 +274,49 @@ function mo_openid_social_login_validate_otp( $username, $user_email, $first_nam
 		$message = 'You have entered an invalid verification code. Enter a valid code.';
 
 		$allowed_html = array(
-			'style' => array(),
-			'head'  => array(),
-			'meta'  => array(
+			'style'  => array(),
+			'script' => array(),
+			'head'   => array(),
+			'meta'   => array(
 				'name'    => array(),
 				'content' => array(),
 			),
-			'link'  => array(
+			'link'   => array(
 				'rel'   => array(),
 				'href'  => array(),
 				'type'  => array(),
 				'media' => array(),
 			),
-			'body'  => array( 'class' => array() ),
-			'div'   => array(
+			'body'   => array( 'class' => array() ),
+			'div'    => array(
 				'style' => array(),
 				'class' => array(),
 				'id'    => array(),
 			),
-			'form'  => array(
+			'form'   => array(
 				'name'   => array(),
 				'method' => array(),
 				'action' => array(),
+				'style'  => array(),
+				'id'     => array(),
 			),
-			'span'  => array(
+			'span'   => array(
 				'style' => array(),
 				'class' => array(),
 				'align' => array(),
 			),
-			'p'     => array(),
-			'br'    => array(),
-			'label' => array( 'for' => array() ),
-			'input' => array(
-				'type'  => array(),
-				'class' => array(),
-				'name'  => array(),
-				'size'  => array(),
-				'value' => array(),
+			'p'      => array(),
+			'br'     => array(),
+			'label'  => array( 'for' => array() ),
+			'input'  => array(
+				'type'    => array(),
+				'class'   => array(),
+				'name'    => array(),
+				'size'    => array(),
+				'value'   => array(),
+				'id'      => array(),
+				'onclick' => array(),
+				'pattern' => array(),
 			),
 		);
 
@@ -346,20 +358,21 @@ function mo_openid_social_login_validate_otp( $username, $user_email, $first_nam
 			}
 		}
 		if ( ( isset( $email_user_id ) ) || ( isset( $existing_email_user_id ) ) ) {
-
+			$user = false;
 			if ( isset( $email_user_id ) ) {
-				$user    = get_user_by( 'id', $email_user_id );
-				$user_id = $user->ID;
-			} else {
-				$user    = get_user_by( 'id', $existing_email_user_id );
-				$user_id = $user->ID;
+				$user = get_user_by( 'id', $email_user_id );
 			}
-			mo_openid_start_session_login( $user_details );
-			mo_openid_login_user( $user_email, $user_id, $user, $user_picture, 1 );
-			exit;
-		} else {
-			mo_create_new_user( $user_details );
+			if ( ! $user && isset( $existing_email_user_id ) ) {
+				$user = get_user_by( 'id', $existing_email_user_id );
+			}
+			if ( $user ) {
+				$user_id = $user->ID;
+				mo_openid_start_session_login( $user_details );
+				mo_openid_login_user( $user_email, $user_id, $user, $user_picture, 1 );
+				exit;
+			}
 		}
+		mo_create_new_user( $user_details );
 	}
 }
 

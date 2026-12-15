@@ -446,7 +446,7 @@ function mo_openid_process_user_details( $appuserdetails, $appname ) {
 	);
 	mo_openid_start_session_login( $session_values );
 	$_SESSION['appname'] = $appname;
-	$allowed_html = array('style'=> array(), 'head'=> array(), 'meta'=> array('name'=>array(), 'content'=>array(), ), 'link'=>array('rel'=>array(), 'href'=> array(), 'type'=> array(), 'media' => array()), 'body'=> array('class'=> array()), 'div'=> array('style'=> array(), 'class'=>array(), 'id'=> array()), 'form'=> array('name'=> array(), 'method'=> array(), 'action'=> array()), 'span'=> array('style'=> array(), 'class'=> array(), 'align'=> array()), 'p'=> array(), 'br' => array(), 'label' => array('for' => array()), 'input' => array('type'=> array(), 'class'=>array(), 'name'=> array(),'size'=> array(), 'value'=> array()) );
+	$allowed_html = array('style'=> array(), 'script'=> array(), 'head'=> array(), 'meta'=> array('name'=>array(), 'content'=>array(), ), 'link'=>array('rel'=>array(), 'href'=> array(), 'type'=> array(), 'media' => array()), 'body'=> array('class'=> array()), 'div'=> array('style'=> array(), 'class'=>array(), 'id'=> array()), 'form'=> array('name'=> array(), 'method'=> array(), 'action'=> array(), 'style'=> array(), 'id'=> array()), 'span'=> array('style'=> array(), 'class'=> array(), 'align'=> array()), 'p'=> array(), 'br' => array(), 'label' => array('for' => array()), 'input' => array('type'=> array(), 'class'=>array(), 'name'=> array(),'size'=> array(), 'value'=> array(), 'id'=> array(), 'onclick'=> array(), 'pattern'=> array()) );
 	// user is a member
 	if ( ( isset( $linked_email_id ) ) || ( isset( $email_user_id ) ) || ( isset( $existing_email_user_id ) ) ) {
 		$already_linked_identity = isset( $linked_email_id );
@@ -455,13 +455,18 @@ function mo_openid_process_user_details( $appuserdetails, $appname ) {
 			$linked_email_id = $email_user_id;
 		}
 		if ( isset( $linked_email_id ) ) {
-			$user    = get_user_by( 'id', $linked_email_id );
-			$user_id = $user->ID;
+			$user = get_user_by( 'id', $linked_email_id );
 		} elseif ( isset( $email_user_id ) ) {
-			$user    = get_user_by( 'id', $email_user_id );
-			$user_id = $user->ID;
+			$user = get_user_by( 'id', $email_user_id );
 		} else {
-			$user    = get_user_by( 'id', $existing_email_user_id );
+			$user = get_user_by( 'id', $existing_email_user_id );
+		}
+
+		if ( false === $user ) {
+			$already_linked_identity = false;
+			$user                    = null;
+			$user_id                 = null;
+		} else {
 			$user_id = $user->ID;
 		}
 
@@ -1644,8 +1649,8 @@ function update_custom_data( $user_id ) {  // phpcs:ignore
 				$search_str_lwr = strtolower(( isset( $_POST['user_role'] ) ? sanitize_text_field( wp_unslash( $_POST['user_role'] ) ) : '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce already verified by the caller before this helper runs.
     
 				foreach ($allowed_role_arr as $item) {
-					if (strcasecmp($search_str_lwr, strtolower($item)) === 0) {
-						$user->set_role( strtolower( ( isset( $_POST['user_role'] ) ? sanitize_text_field( wp_unslash( $_POST['user_role'] ) ) : '' ) ) );  // phpcs:ignore 
+					if ( $user && strcasecmp($search_str_lwr, strtolower($item)) === 0) {
+						$user->set_role( strtolower( ( isset( $_POST['user_role'] ) ? sanitize_text_field( wp_unslash( $_POST['user_role'] ) ) : '' ) ) );  // phpcs:ignore
 						update_user_meta( $user_id, $field_update, ( isset( $_POST['user_role'] ) ? sanitize_text_field( wp_unslash( $_POST['user_role'] ) ) : '' ) ); 	// phpcs:ignore 
 					}
 				}

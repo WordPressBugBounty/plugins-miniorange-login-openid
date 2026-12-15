@@ -3,8 +3,8 @@ Contributors: sociallogin, vkontakte, cyberlord92
 Donate link: https://www.miniorange.com
 Tags: social login, Facebook, Google, LinkedIn, X(Twitter)
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 7.9.3
+Tested up to: 7.2
+Stable tag: 7.9.4
 Requires PHP: 7.0
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
@@ -277,6 +277,10 @@ Please email us at info@miniorange.com. You can also submit your query from the 
 16. Social Sharing icons without background.
 
 ==Changelog==
+= 7.9.4 =
+* Added compatibility with WordPress 7.2.
+* Minor bug fixes.
+
 = 7.9.3 =
 * Fixed custom email subject and body encoding in social sharing.
 
@@ -1080,6 +1084,10 @@ SECURITY FIXES
 * First version of Social Login, Social Sharing plugin.
 
 == Upgrade Notice ==
+= 7.9.4 =
+* Added compatibility with WordPress 7.2.
+* Minor bug fixes.
+
 = 7.9.3 =
 * Fixed custom email subject and body encoding in social sharing.
 
