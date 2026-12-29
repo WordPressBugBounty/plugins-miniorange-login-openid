@@ -6,7 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function mo_openid_social_media_services() {
 	?>
  <script>jQuery('#mo_openid_page_heading').text('<?php echo esc_attr( mo_sl( 'Social Media Service' ) ); ?>');
-  var temp = jQuery("<a style=\"left: 1%; padding:4px; position: relative; text-decoration: none\" class=\"mo-openid-premium\" href=\"<?php echo esc_attr( add_query_arg( array( 'tab' => 'licensing_plans' ), ( isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ) ) ); ?>\">PRO</a>");
+  <?php $mo_pro_url = admin_url( 'admin.php?page=mo_openid_social_sharing_settings&tab=licensing_plans' ); ?>
+  var temp = jQuery( '<a>', { href: <?php echo wp_json_encode( $mo_pro_url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>, 'class': 'mo-openid-premium', style: 'left: 1%; padding:4px; position: relative; text-decoration: none', text: 'PRO' } );
 					jQuery("#mo_openid_page_heading").append(temp);</script>
  <form id="social_media_services" name="social_media_services" method="post" action="">
 		<input type="hidden" name="option" value="mo_openid_social_media_services" />

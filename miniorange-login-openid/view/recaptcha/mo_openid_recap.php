@@ -78,9 +78,6 @@ function mo_openid_configure_recaptcha() {
 			</tr>
 		</table>
 		<script>
-			//to set heading name
-			var temp = jQuery("<a style=\"left: 1%; padding:4px; position: relative; text-decoration: none\" class=\"mo-openid-premium\" href=\"<?php echo esc_attr( add_query_arg( array( 'tab' => 'licensing_plans' ), ( isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ) ) ); ?>\">PRO</a>");
-
 			var win_height = jQuery('#mo_openid_menu_height').height();
 			//win_height=win_height+18;
 			jQuery(".mo_container").css({height:win_height});
